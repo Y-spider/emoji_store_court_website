@@ -1,66 +1,109 @@
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;background:#201132;color:#fff1d7;font:16px/1.6 "Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit;border:none;background:none}
+button,summary{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #8aeaff}
+.stage{min-height:100svh;background:radial-gradient(ellipse at 65% 45%,#793bb4,transparent 58%),linear-gradient(#26133f,#442061 70%,#20102f);isolation:isolate;position:relative}
+.stage:before,.stage:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.stage:before{background:repeating-linear-gradient(90deg,#12091f88,#52225c55 4%,#250e3977 7%);clip-path:polygon(0 0,27% 0,5% 65%,9% 100%,0 100%,0 0,100% 0,100% 100%,91% 100%,95% 65%,73% 0)}
+.stage:after{background:radial-gradient(#fff4ba 1px,transparent 2px) 0 0/137px 119px,radial-gradient(#ffdfa9 1px,transparent 1.5px) 25px 50px/97px 141px;opacity:.28}
+header,nav,.brand{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:20px 5%;height:88px}
+.brand{font-weight:bold;font-size:19px}
+.brand span,small,em,.brand:hover{color:#ffd478;font-style:normal}
+.brand span{font-size:30px}
+nav button,.exit{border:1px solid #ffffff40;padding:7px 16px;border-radius:30px;background:#28133999;font-size:14px}
+nav button:hover,.exit:hover{background:#68428e}
+main{display:grid;place-items:center;min-height:calc(100svh - 88px);padding:20px 5% 8vh;animation:enter .4s ease-out}
+.hero{display:grid;grid-template-columns:46% 54%;width:min(1110px,100%);text-align:center;align-items:end}
+.judge{grid-area:1/2/3/3;width:100%;align-self:center;filter:drop-shadow(0 18px 15px #18052566)}
+small{font-size:16px;letter-spacing:3px;font-weight:bold}
+h1{font-size:min(9.2vw,114px);font-weight:1000;letter-spacing:-.06em;line-height:1.2;margin:16px 0;transform:rotate(-4deg);text-shadow:0 .06em #a65375,0 .11em #301443; -webkit-text-stroke:.025em currentColor}
+.title p{font-size:clamp(17px,2vw,23px);margin:26px 0;font-weight:bold}
+.actions{align-self:start;font-size:14px;color:#dcc3f5}
+.primary{display:block;width:min(320px,96%);margin:12px auto 22px;background:linear-gradient(#ffe698,#ffb735);color:#422043;font-size:22px;letter-spacing:3px;font-weight:900;border:3px solid #301430;box-shadow:inset 0 3px #fff5c5,0 6px #cd6538,0 9px #2b1338,0 14px 22px #210f3b66;border-radius:22px;padding:14px;transition:transform .18s}
+.primary:hover:enabled{transform:translateY(-4px)}
+.primary:active:enabled{transform:translateY(5px)}
+.primary:disabled{filter:grayscale(.8);opacity:.65}
+.head,.hammer,.eye,.stars{transform-box:fill-box;transform-origin:center bottom;animation:bob 3s ease-in-out infinite}
+.eye{transform-origin:center;animation:blink 4s infinite}
+.hammer{transform-origin:85% 85%;animation:bang 3s infinite}
+.stars{animation:shine 2s ease-in-out infinite}
+.game{text-align:center;width:min(820px,100%);min-width:0}
+main{grid-template-columns:100%}
+.exit{display:block;margin-bottom:14px}
+.file,dialog,details{color:#42243a;background:#fff0ce;border:3px solid #401c43;border-radius:18px;box-shadow:inset 0 0 0 5px #ffe0a2,0 6px #271036;padding:22px;margin:16px auto 26px}
+.file{position:relative}
+h2{margin:0 0 8px;font-size:26px}
+.file b{position:absolute;right:16px;top:16px;background:#452058;color:white;border-radius:14px;padding:5px 10px}
+.file .urgent{background:#bc2947}
+.cards{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px auto}
+.cards button{position:relative;background:#fff5dc;width:17%;aspect-ratio:.8;color:#41214c;border:4px solid #eabc91;box-shadow:0 7px #341742;border-radius:18px;font-size:clamp(36px,7vw,76px);transition:transform .2s;animation:enter .34s backwards;animation-delay:calc(var(--i,0)*65ms)}
+.cards button:hover:enabled,.cards button[aria-pressed=true]{transform:translateY(-9px) rotate(-3deg);border-color:#ffb523;box-shadow:0 0 0 4px #ffd275,0 12px #37163a}
+.evidence button{width:30%;font-size:16px;font-weight:bold;overflow-wrap:anywhere;aspect-ratio:auto;padding:12px 5px}
+strong,.evidence span{display:block}
+strong{font-size:clamp(42px,8vw,84px)}
+.evidence span{color:#865182;margin-top:12px;animation:enter .4s}
+i{position:absolute;right:-6px;top:-15px;border:4px double;background:#ffde88;color:#912d22;font-style:normal;padding:3px 8px;border-radius:9px;transform:rotate(12deg);animation:seal .35s .42s backwards}
+input{background:#261139aa;border:1px solid #ad88c8;border-radius:14px;padding:12px;width:min(420px,100%);margin:8px 0 16px}
+input::placeholder{color:#decbe9}
+details{margin:10px auto;padding:18px}
+dialog{margin:auto;width:min(400px,92%)}
+dialog::backdrop{background:#140721cc}
+@keyframes enter{from{opacity:0;translate:0 18px}}
+@keyframes seal{from{opacity:0;scale:3}75%{scale:.86}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes blink{46%,53%{transform:scaleY(1)}50%{transform:scaleY(.07)}}
+@keyframes shine{50%{opacity:.35}}
+@keyframes bang{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(17deg)}72%,80%{transform:rotate(-17deg)}76%{transform:rotate(-12deg)}}
+@media(max-width:740px){
+ header{height:64px;padding:10px 4%}
+ nav,.brand{gap:6px;font-size:15px}
+ nav button,.exit{font-size:13px;padding:6px 10px}
+ main{min-height:calc(100svh - 64px);padding:16px 4% 32px}
+ .hero{display:flex;flex-direction:column;align-items:center}
+ .judge{width:min(98%,46svh,420px)}
+ .actions{width:100%}
+ h1{font-size:min(19vw,10svh);margin:6px 0}
+ .title p{margin:12px 0 4px}
+ small{font-size:13px}
+ .cards{gap:10px}
+ .cards button{width:28%;font-size:12vw;aspect-ratio:1}
+ .evidence button{width:31%;font-size:14px;aspect-ratio:auto}
+ .file{padding:18px 10px;font-size:14px}
+ h2{font-size:21px}
+ .file b{right:8px;top:10px}
+ .primary{font-size:19px;padding:12px}
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #21162d;
-  color: #fff6e8;
-  font: 1rem/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+.still *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.swap{margin:12px auto;display:block;cursor:pointer;color:#ffda8c}
+.bench{max-width:300px;margin:10px auto}
+.cards img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:10px}
+.cards button{padding:3px;aspect-ratio:1;min-width:0}
+.evidence button{aspect-ratio:auto}
+details img{vertical-align:middle}
+.game:has(.bench){max-width:1080px;width:100%}
+@media(min-width:900px){
+ .game:has(.bench){position:relative;padding-left:41%}
+ .game .bench,.game .file{position:absolute;left:0;width:38%;max-width:none;top:10px}
+ .game .file{top:min(26vw,300px)}
+ .game .exit{margin:0 auto 10px}
+ .game:has(.bench){min-height:465px}
 }
-
-.court {
-  width: min(100% - 2.5rem, 36rem);
-  margin-inline: auto;
-  padding-block: clamp(3.5rem, 12vh, 8rem);
+@media(max-width:899px){
+ .bench{width:min(46vw,220px)!important}
+ .game .exit{margin:0;position:absolute}
+ .game .file,.game h3,.game .cards{margin:12px auto}
+ .game .file{padding:10px}
+ .game .primary{margin-top:4px}
+ .game input{margin:4px auto 12px}
 }
-
-.brand,
-.case-label {
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+@media(max-width:899px){
+ .game:has(.bench)>small{display:block;text-align:right;letter-spacing:1px;font-size:13px;line-height:34px}
 }
-
-.brand {
-  color: #f1c981;
-}
-
-h1 {
-  margin: 0.25rem 0 0.5rem;
-  font-size: clamp(3rem, 11vw, 5.5rem);
-  line-height: 1.12;
-}
-
-.intro {
-  max-width: 27em;
-  color: #e2d6ec;
-}
-
-.case-file {
-  margin-block: 2rem 1rem;
-  padding: 1.5rem;
-  border: 1px solid #e7c378;
-  border-radius: 0.75rem;
-  background: #fff4dd;
-  color: #2d203a;
-}
-
-.case-file h2,
-.case-file p {
-  margin: 0;
-}
-
-.case-file h2 {
-  margin-block: 0.35rem;
-}
-
-.case-label {
-  color: #75501a;
-}
-
-.status {
-  color: #c8b7d6;
-  font-size: 0.875rem;
+@media(max-width:380px){
+ .game:has(.bench)>small{letter-spacing:0;font-size:11px}
+ .game .exit{font-size:11px;padding:5px}
 }

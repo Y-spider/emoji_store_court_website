@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+cd -- "$project_dir"
+
+for command_name in git node npm; do
+    if ! command -v "$command_name" >/dev/null 2>&1; then
+        printf '缺少依赖 %s\n' "$command_name" >&2
+        exit 1
+    fi
+done
+
+if ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 20 || (major === 20 && minor >= 19) ? 0 : 1)'; then
+    printf '请使用 Node.js 20.19 或更高版本，当前为 %s\n' "$(node --version)" >&2
+    exit 1
+fi
+
+printf '拉取当前分支\n'
+GIT_TERMINAL_PROMPT=0 git pull --ff-only
+
+printf '按锁文件安装构建依赖\n'
+npm ci --include=dev
+
+printf '构建表情法庭网页\n'
+npm run build
+test -f dist/index.html
+
+printf '构建完成\n提交 %s\n产物 %s/dist\n部署路径 %s\n' \
+    "$(git rev-parse --short HEAD)" "$project_dir" "${COURT_BASE_PATH:-/court/}"

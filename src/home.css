@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+:root{--yellow:#fcda07;--ink:#141311;scroll-behavior:smooth;background:#fffdf5;color:var(--ink);font:16px Arial,"Microsoft YaHei",sans-serif}
+body,h1,h2,h3,p{margin:0}
+a,button{font:inherit;color:inherit;background:none;text-decoration:none;border:0;cursor:pointer;font-weight:700;padding:0}
+button,a,.tabs{display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s}
+button:hover,a:hover{transform:translateY(-2px)}
+.wrap{width:min(1160px,88%);margin:auto}
+.sun{background:#fdf9ea;overflow:hidden}
+header,main,footer,.actions,nav,#faq{display:flex;align-items:center;justify-content:space-between}
+header{height:86px}
+.logo{font-size:30px;letter-spacing:-2px;-webkit-text-stroke:.3px}
+.logo img{width:46px;border-radius:14px}
+nav{margin-left:auto;margin-right:46px;gap:40px}
+.dark{color:white;background:var(--ink);padding:0 30px;height:62px;border-radius:40px;font-size:19px}
+.mini{height:44px;font-size:15px;padding:0 22px}
+.mini span{font-size:22px}
+main{padding:68px 0 94px}
+.copy{width:50%;z-index:1}
+h1,h2,h3{font-weight:950;letter-spacing:-.025em;line-height:1.18}
+h1{font-size:clamp(42px,6vw,80px);-webkit-text-stroke:.011em;transform:skew(-5deg);margin-left:4px}
+h1{position:relative;isolation:isolate}
+h1:after{content:"";position:absolute;width:3.7em;height:.17em;left:0;bottom:-.04em;border-radius:100%;background:var(--yellow);transform:rotate(-3deg);z-index:-1}
+p{line-height:1.85;font-size:18px}
+.copy p{margin:32px 0;font-weight:500}
+.actions{justify-content:flex-start;gap:32px}
+.watch{border-bottom:2px solid;padding:8px 0}
+.poster{width:57%;margin-right:-6%;border-radius:24px}
+section{padding:80px 0;scroll-margin-top:10px}
+h2{font-size:clamp(32px,3.5vw,48px);-webkit-text-stroke:.008em}
+.tabs{border:2px solid;border-radius:36px;padding:4px;gap:0}
+.tabs button{padding:12px 24px;border-radius:30px}
+[aria-pressed=true]{background:var(--ink);color:white}
+small{font-weight:bold}
+h3{font-size:clamp(25px,2.4vw,34px);margin:16px 0}
+details p,article p{color:#5c574e;font-size:16px}
+#faq{border-top:2px solid;align-items:start}
+#faq>div{width:64%}
+details{border-bottom:1px solid #c5c3bc;padding:22px 0}
+details:first-child{padding-top:8px}
+summary{display:flex;justify-content:space-between;cursor:pointer;font-size:19px;font-weight:bold;gap:16px}
+summary:after{content:"+"}
+details[open] summary:after{content:"−"}
+details p{margin-top:14px}
+footer{border-top:2px solid;padding:32px 0}
+dialog{border:2px solid;border-radius:26px;padding:0;width:min(400px,90%);text-align:center;box-shadow:0 6px}
+dialog::backdrop{background:#13120088}
+article{padding:36px 18px}
+article img{width:84px;border-radius:22px}
+.close{position:absolute;top:14px;right:20px;font-size:28px}
+article p{margin-bottom:12px}
+article .dark{font-size:16px;height:50px}
+@media(max-width:960px){
+.copy p{font-size:15px}.actions{gap:15px}.actions .dark{font-size:16px;padding:0 20px;height:52px}
+}
+@media(max-width:760px){
+header{height:70px}.logo{font-size:23px;gap:4px}.logo img{width:43px}nav{display:none}.mini{font-size:14px;height:38px;padding:0 16px}
+main,#faq{flex-direction:column;gap:24px}
+main{padding:34px 0 30px;text-align:center;gap:12px}
+.copy,#faq>div{width:100%}
+.poster{width:min(110%,440px);margin:0;order:1}.copy{display:contents}
+h1{font-size:min(12vw,62px)}
+.copy p{order:2;margin:0 0 8px;font-size:clamp(13px,3.75vw,16px)}
+.actions{order:3;font-size:14px;gap:18px}.actions .dark{padding:0 17px;gap:6px}
+section{padding:46px 0}
+.tabs{width:100%;max-width:400px}.tabs button{padding:10px 0;flex:1;font-size:15px}
+summary{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

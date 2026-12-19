@@ -22,9 +22,9 @@ GIT_TERMINAL_PROMPT=0 git pull --ff-only
 printf '按锁文件安装构建依赖\n'
 npm ci --include=dev
 
-printf '构建表情法庭网页\n'
+printf '构建捞图鸭官网\n'
 npm run build
 test -f dist/index.html
 
 printf '构建完成\n提交 %s\n产物 %s/dist\n部署路径 %s\n' \
-    "$(git rev-parse --short HEAD)" "$project_dir" "${COURT_BASE_PATH:-/court/}"
+    "$(git rev-parse --short HEAD)" "$project_dir" "${SITE_BASE_PATH:-${COURT_BASE_PATH:-/}}"

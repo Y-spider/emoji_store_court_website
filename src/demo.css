@@ -35,8 +35,8 @@
 .sweep{height:3px;position:absolute;left:0;right:0;background:#ffce00;box-shadow:0 -15px 35px 12px #ffd90088;animation:sweep 1.5s linear infinite alternate;pointer-events:none}
 @keyframes sweep{from{top:10%}to{top:94%}}
 .meter{position:absolute;bottom:28px;right:14px;background:black;color:white;border-radius:18px;overflow:hidden;padding:12px 16px}
-.meter:after{content:'';position:absolute;bottom:0;left:0;height:5px;background:var(--yellow);animation:fill var(--time) linear forwards}
-@keyframes fill{from{width:0}to{width:100%}}
+.meter:after{content:'';position:absolute;bottom:0;left:0;height:5px;background:var(--yellow);width:var(--filled)}
+
 .still,.still:after{animation-play-state:paused}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px}
 .choices button{position:relative;border-radius:14px;overflow:hidden}
@@ -50,7 +50,7 @@
 .caption p{font-size:16px;color:#605b53;max-width:26em}
 .track,.controls{display:flex;gap:8px;align-items:center}
 .track button{flex:1;padding:12px 0}
-.track button:after{content:'';height:5px;width:100%;background:#e7e3d7;border-radius:5px}
+.track button:after{content:'';height:5px;width:100%;background:linear-gradient(to right,#e9b500 var(--played),#e7e3d7 var(--played));border-radius:5px}
 .track .hit:after{background:#e9b500}
 .controls{margin-top:20px;gap:26px}
 .controls .dark{font-size:16px;height:48px}
@@ -68,4 +68,26 @@
 .caption p{font-size:14px;line-height:1.55}
 .track{order:3}.controls{order:4;margin-top:6px;justify-content:space-between;font-size:14px}
 .controls .dark{font-size:14px;height:43px;padding:0 20px}
+}
+
+.permission{position:absolute;inset:0;background:#e7e4dc;display:grid;align-content:center;text-align:center;gap:20px;padding:12px}
+.permission div{background:white;padding:22px 12px;border-radius:20px}
+.permission p,.hint{font-size:13px;line-height:1.6;margin:16px 0;text-align:center;color:#625f55}
+.permission button{padding:8px 20px;margin:0 5px;border-radius:24px}
+.permission .cue{background:var(--yellow)}
+.running .cue{position:relative}
+.running .cue:is(.float,.bottom){position:absolute}
+.running .cue:after{content:'';position:absolute;right:12%;top:40%;width:19px;height:19px;border:2px solid white;background:#16130e66;box-shadow:0 0 0 1px #1116;border-radius:50%;animation:press 1.5s infinite}
+@keyframes press{0%,100%{opacity:0;transform:scale(1.6)}55%{opacity:1;transform:scale(.8)}}
+.pick button{animation:arrive .4s backwards}
+.pick button:nth-child(2){animation-delay:.18s}
+.pick button:nth-child(3){animation-delay:.36s}
+.choices.done{padding:22px 6px;border:1px solid #e8e3d9;background:white;border-radius:18px;animation:arrive .5s}
+@media(max-width:760px){
+.tutorial{padding:24px 0}
+.set{height:clamp(285px,46svh,415px)}
+.phone{transform:scale(.68)}
+@media(max-height:820px){.phone{transform:scale(.61)}}
+@media(max-height:740px){.phone{transform:scale(.55)}}
+@media(max-height:670px){.phone{transform:scale(.49)}}
 }

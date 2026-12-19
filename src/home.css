@@ -29,7 +29,7 @@ section{padding:80px 0;scroll-margin-top:10px}
 h2{font-size:clamp(32px,3.5vw,48px);-webkit-text-stroke:.008em}
 .tabs{border:2px solid;border-radius:36px;padding:4px;gap:0}
 .tabs button{padding:12px 24px;border-radius:30px}
-[aria-pressed=true]{background:var(--ink);color:white}
+.tabs [aria-pressed=true]{background:var(--ink);color:white}
 small{font-weight:bold}
 h3{font-size:clamp(25px,2.4vw,34px);margin:16px 0}
 details p,article p{color:#5c574e;font-size:16px}
@@ -65,4 +65,52 @@ section{padding:46px 0}
 .tabs{width:100%;max-width:400px}.tabs button{padding:10px 0;flex:1;font-size:15px}
 summary{font-size:17px}
 }
+#features{background:var(--ink);color:#fffdf5}
+#features h2{text-align:center}
+.tools{display:flex;justify-content:center;gap:8px;margin:32px auto 14px;flex-wrap:wrap}
+.tools button{border-radius:28px;padding:12px 22px;color:#eee9d9}
+.tools [aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.showcase{display:grid;grid-template-columns:40% 55%;gap:5%;align-items:center;padding:36px 4% 10px}
+.showcase h3{font-size:clamp(26px,3vw,39px)}
+.showcase p{color:#d4d0c4;margin:18px 0 26px;min-height:6em}
+.showcase button,.showcase a{color:var(--yellow)}
+.prints{display:flex;align-items:center;justify-content:center;isolation:isolate;animation:lift .35s ease-out}
+@keyframes lift{from{opacity:.3;transform:translateY(12px)}}
+.prints img{width:34%;aspect-ratio:1;object-fit:contain;border:7px solid white;border-radius:13%;background:white;transform:rotate(-10deg);box-shadow:0 10px 22px #0004}
+.prints img:nth-child(2){margin:0 -4%;z-index:1;transform:translateY(-8%) rotate(4deg)}
+.prints img:last-child{transform:rotate(12deg)}
+.scenes{display:grid;grid-template-columns:30% 66%;gap:16px 4%;border-bottom:1px solid #ded9c9}
+.scenes p{margin-top:16px}
+.scenes dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;line-height:1.75;grid-row:span 2;align-content:start}
+.scenes dt{font-weight:bold;text-decoration:underline 5px var(--yellow);text-underline-offset:4px;margin-bottom:2px}
+.scenes dd{margin:0;color:#504b43;font-size:15px}
+.scenes small{color:#726b60;align-self:end;line-height:1.7}
+.film{width:min(94vw,1050px);background:var(--ink);color:white;box-shadow:none;border-color:var(--ink);border-radius:16px}
+.film div{display:flex;align-items:center;justify-content:space-between;padding:4px 16px}
+.film button{font-size:28px;width:44px;height:44px}
+.film video{width:100%;max-height:75vh;display:block;aspect-ratio:16/9}
+@media(max-width:960px){
+  .tools button{padding:10px 14px}
+  .scenes{grid-template-columns:100%;gap:20px}
+  .scenes dl{grid-template-columns:1fr 1fr;gap:16px 22px;font-size:15px}
+}
+@media(max-width:760px){
+  .tools{gap:2px;margin-top:22px}.tools button{padding:9px 10px;font-size:14px}
+  .showcase,.scenes{grid-template-columns:100%;gap:28px}.prints{grid-row:1;margin:0 6% 6px}
+  .showcase p,.scenes p{font-size:16px;min-height:0}
+  .scenes dl{grid-template-columns:1fr;gap:16px;font-size:15px}
+  #features h2,.scenes h2{font-size:min(7.5vw,32px)}.prints img{border-width:4px}
+}
+h1{font-size:clamp(36px,5.1vw,70px)}
+@media(max-width:1080px){nav{gap:14px;margin-right:18px;font-size:14px}}
+@media(max-width:760px){h1{font-size:min(10.6vw,56px)}.copy p{max-width:94%;text-wrap:pretty}}
+.tutorial .script .tabs{display:flex;flex-wrap:wrap;max-width:100%;width:fit-content}
+.tutorial .script .tabs button{white-space:nowrap;padding:10px clamp(6px,1vw,16px);font-size:clamp(13px,1.2vw,16px)}
+.tap-setup{display:grid;gap:20px;padding:55px 16px 0}
+.tap-setup strong{margin:50px 0 6px;font-size:22px}
+.tap-cue{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:24px;background:var(--yellow);border:2px solid;padding:12px 20px;z-index:4}
+.tap-cue:hover{transform:translateX(-50%)}
+.running .tap-cue{animation:doubleTap 1.8s infinite}
+@keyframes doubleTap{0%,24%,48%{box-shadow:0 0 0 0 #fcda0788}23%,47%,100%{box-shadow:0 0 0 14px #fcda0700}}
+@media(max-width:760px){.tools{display:grid;grid-template-columns:repeat(3,1fr)}.tools button{padding:10px 2px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

@@ -1,4 +1,4 @@
-const api = '/emoji/duck/version'
+const api = import.meta.env.VITE_DUCK_API || '/emoji/duck/version'
 function cohort() {
   const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('')
   try {

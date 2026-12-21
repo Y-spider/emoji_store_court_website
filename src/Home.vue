@@ -59,10 +59,10 @@ async function download(){
         <p>在「我的」中完成背部双击设置并开启悬浮球。<br>此后遇到喜欢的表情，轻敲手机背面两次，即可提取静图或录制动图。</p>
         <div class="actions">
           <button class="dark" @click="download">下载安卓版</button>
-          <button class="watch" @click="watchFilm"><span aria-hidden="true">▶</span> 观看演示视频</button>
+          <button class="watch" @click="watchFilm"><span aria-hidden="true">▶</span> 看 90 秒演示</button>
         </div>
       </div>
-      <img class="poster" :src="base+'hero.png'" alt="捞图鸭产品示意图，展示猫咪、仓鼠、熊猫等表情素材">
+      <video class="poster" muted autoplay loop playsinline :poster="base+'hero.png'" :src="base+'loop.mp4'" aria-label="操作示意，轻敲手机背面两下提取表情"></video>
     </main>
   </div>
   <section id="features">
@@ -94,8 +94,8 @@ async function download(){
   </section>
   <Walkthrough ref="demo"/>
   <dialog class="film" ref="film" aria-label="捞图鸭操作演示" @close="player.pause()" @click.self="film.close()">
-    <div><strong>捞图鸭 · 操作演示</strong><button aria-label="关闭视频" @click="film.close()">×</button></div>
-    <video ref="player" controls playsinline preload="none" :src="base+'demo.mp4'"></video>
+    <div><strong>捞图鸭 · 操作示意 · 90 秒</strong><button aria-label="关闭视频" @click="film.close()">×</button></div>
+    <video ref="player" controls playsinline preload="none" :poster="base+'cover.jpg'" :src="base+'promo.mp4'"></video>
   </dialog>
   <section id="faq" class="wrap"><h2>常见问题</h2><div><details v-for="[q,a] in faq" :key="q"><summary>{{q}}</summary><p>{{a}}</p></details></div></section>
   <footer class="wrap"><a href="#top">捞图鸭 · 返回顶部</a><button @click="download">下载安卓版</button></footer>

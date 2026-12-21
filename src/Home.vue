@@ -7,10 +7,16 @@ import Walkthrough from './Walkthrough.vue'
 import './demo.css'
 const film = ref(null)
 const player = ref(null)
+const soundOn = ref(false)
 function watchFilm(){
   film.value.showModal()
+  soundOn.value = false
   player.value.muted = true
   player.value.play().catch(()=>{})
+}
+function toggleSound(){
+  soundOn.value = !soundOn.value
+  player.value.muted = !soundOn.value
 }
 const feature = ref(0)
 const features = [
@@ -95,8 +101,8 @@ async function download(){
   </section>
   <Walkthrough ref="demo"/>
   <dialog class="film" ref="film" aria-label="捞图鸭操作演示" @close="player.pause()" @click.self="film.close()">
-    <div><strong>捞图鸭 · 操作示意 · 90 秒</strong><button aria-label="关闭视频" @click="film.close()">×</button></div>
-    <video ref="player" controls muted playsinline preload="none" :poster="base+'cover.jpg'" :src="base+'promo.mp4'"></video>
+    <div><strong>捞图鸭 · 操作示意 · 90 秒</strong><button class="sound" :aria-pressed="soundOn" @click="toggleSound">{{ soundOn ? '关闭声音' : '开启声音' }}</button><button aria-label="关闭视频" @click="film.close()">×</button></div>
+    <video ref="player" controls muted playsinline preload="none" :poster="base+'cover.jpg'" :src="base+'promo.mp4'" @volumechange="soundOn = !player.muted"></video>
   </dialog>
   <section id="faq" class="wrap"><h2>常见问题</h2><div><details v-for="[q,a] in faq" :key="q"><summary>{{q}}</summary><p>{{a}}</p></details></div></section>
   <footer class="wrap"><a href="#top">捞图鸭 · 返回顶部</a><button @click="download">下载安卓版</button></footer>

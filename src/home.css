@@ -88,6 +88,7 @@ summary{font-size:17px}
 .film{width:min(94vw,1050px);background:var(--ink);color:white;box-shadow:none;border-color:var(--ink);border-radius:16px}
 .film div{display:flex;align-items:center;justify-content:space-between;padding:4px 16px}
 .film button{font-size:28px;width:44px;height:44px}
+.film .sound{width:auto;height:34px;margin:0 6px 0 auto;padding:0 14px;border:1.5px solid #ffffff66;border-radius:999px;font-size:14px}
 .film video{width:100%;max-height:75vh;display:block;aspect-ratio:16/9}
 @media(max-width:960px){
   .tools button{padding:10px 14px}
